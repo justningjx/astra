@@ -1,7 +1,7 @@
 {
   "appId": "cc.astra.agent",
   "appName": "Astra 星舟",
-  "webDir": "../../dist",
+  "webDir": "../../dist/app",
   "android": {
     "allowMixedContent": true
   },
