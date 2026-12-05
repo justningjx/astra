@@ -3,7 +3,7 @@ import { runOnce, runSwarm, isAvailable } from './cli-bridge.js';
 import { remember, search } from './memory.js';
 import { skillFromTask } from './skills.js';
 
-export class NomadAgent {
+export class AstraAgent {
   constructor({ provider = 'workbuddy' } = {}) {
     this.providerId = provider;
   }
