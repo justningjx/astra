@@ -1,0 +1,9 @@
+{
+  "appId": "cc.nomad.agent",
+  "appName": "Nomad Agent",
+  "webDir": "../../dist",
+  "android": {
+    "allowMixedContent": true
+  },
+  "plugins": {}
+}
