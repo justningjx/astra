@@ -3,10 +3,10 @@ const i18n = {
     nav_features: '能力', nav_models: '模型', nav_loop: '学习闭环', nav_download: '下载',
     badge: '本地优先 · 零密钥 · 用你自己的额度',
     hero_title_1: '一个智能体，', hero_title_2: '调用你已经拥有的 AI',
-    hero_sub: '不用再复制 API Key，不用再切换账号。Nomad Agent 直接接管你电脑上已登录的 WorkBuddy、千问办公、Kimi、小艺，把它们的模型变成一个可编排、可记忆、会成长的统一智能体。',
+    hero_sub: '不用再复制 API Key，不用再切换账号。Astra 星舟直接接管你电脑上已登录的 WorkBuddy、千问办公、Kimi、小艺，把它们的模型变成一个可编排、可记忆、会成长的统一智能体。',
     btn_download: '立即下载', btn_loop: '了解学习闭环',
     meta_windows: 'Windows', meta_macos: 'macOS', meta_android: 'Android', meta_oss: '开源 MIT',
-    features_eyebrow: '为什么是 Nomad', features_title: '把散落的 AI，收进同一个身体',
+    features_eyebrow: '为什么是 Astra', features_title: '把散落的 AI，收进同一个身体',
     features_desc: '仿照 Hermes Agent 的学习闭环设计，但模型来自你本机已经配置好的服务。',
     f1_title: '本地 CLI 桥接', f1_desc: '启动你已登录的 codebuddy、qoderclicn、kimi、小艺进程，复用现有订阅，不读取也不保存密钥。',
     f2_title: '统一模型路由', f2_desc: '同一套对话界面、同一份历史记录，随时切换模型；也可以把一个问题并行发给多家再汇总。',
@@ -36,10 +36,10 @@ const i18n = {
     nav_features: 'Features', nav_models: 'Models', nav_loop: 'Learning loop', nav_download: 'Download',
     badge: 'Local-first · No keys · Your own quota',
     hero_title_1: 'One agent,', hero_title_2: 'all the AI you already own',
-    hero_sub: 'No more copying API keys, no more switching accounts. Nomad Agent takes over the CLIs you have already signed in on your machine — WorkBuddy, Qwen Office, Kimi and XiaoYi — and turns them into one orchestratable, memory-backed, growing agent.',
+    hero_sub: 'No more copying API keys, no more switching accounts. Astra takes over the CLIs you have already signed in on your machine — WorkBuddy, Qwen Office, Kimi and XiaoYi — and turns them into one orchestratable, memory-backed, growing agent.',
     btn_download: 'Download now', btn_loop: 'See the learning loop',
     meta_windows: 'Windows', meta_macos: 'macOS', meta_android: 'Android', meta_oss: 'Open source MIT',
-    features_eyebrow: 'Why Nomad', features_title: 'Bring your scattered AIs into one body',
+    features_eyebrow: 'Why Astra', features_title: 'Bring your scattered AIs into one body',
     features_desc: 'Inspired by the Hermes Agent learning loop, with models coming from services already configured on your machine.',
     f1_title: 'Local CLI bridge', f1_desc: 'Launches your signed-in codebuddy, qoderclicn, kimi and xiaoyi processes, reusing your existing subscription without reading or storing keys.',
     f2_title: 'Unified model routing', f2_desc: 'One chat UI, one history. Switch models anytime, or fan out one question to several models and merge the answers.',
@@ -74,7 +74,7 @@ const models = [
   { nameKey: 'model_xy_name', descKey: 'model_xy_desc', short: 'X', color: 'linear-gradient(135deg,#ec4899,#8b5cf6)', detected: false },
 ];
 
-let lang = localStorage.getItem('nomad-lang') === 'en' ? 'en' : 'zh';
+let lang = localStorage.getItem('astra-lang') === 'en' ? 'en' : 'zh';
 
 const t = (key) => (i18n[lang] && i18n[lang][key]) || i18n.zh[key] || key;
 
@@ -114,7 +114,7 @@ function applyLang() {
 
 document.getElementById('lang-toggle').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh';
-  localStorage.setItem('nomad-lang', lang);
+  localStorage.setItem('astra-lang', lang);
   applyLang();
 });
 
