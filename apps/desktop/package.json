@@ -1,6 +1,6 @@
 {
   "name": "astra-agent-desktop",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -20,7 +20,8 @@
     "files": [
       "main.js",
       "preload.js",
-      "../../dist/**/*"
+      "../../dist/**/*",
+      "../../agent/**/*"
     ],
     "win": {
       "target": [{ "target": "nsis", "arch": ["x64"] }]
