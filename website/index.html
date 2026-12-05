@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomad Agent — 游牧智能体</title>
+  <meta name="description" content="一个入口，调用你电脑上已经登录的 WorkBuddy、千问办公、Kimi、小艺。本地运行、额度归你、记忆与技能持续生长。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top">
+      <span class="brand-mark">N</span>
+      <span class="brand-name">Nomad <b>Agent</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">能力</a>
+      <a href="#models">模型</a>
+      <a href="#loop">学习闭环</a>
+      <a href="#download" class="nav-cta">下载</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge"><span class="dot"></span> 本地优先 · 零密钥 · 用你自己的额度</div>
+      <h1>一个智能体，<br /><span class="gradient">调用你已经拥有的 AI</span></h1>
+      <p class="hero-sub">
+        不用再复制 API Key，不用再切换账号。Nomad Agent 直接接管你电脑上已登录的
+        WorkBuddy、千问办公、Kimi、小艺，把它们的模型变成一个可编排、可记忆、会成长的统一智能体。
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">立即下载</a>
+        <a href="#loop" class="btn btn-ghost">了解学习闭环</a>
+      </div>
+      <div class="hero-meta">
+        <span>Windows</span><i></i><span>macOS</span><i></i><span>Android</span><i></i><span>开源 MIT</span>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="eyebrow">为什么是 Nomad</span>
+        <h2>把散落的 AI，收进同一个身体</h2>
+        <p>仿照 Hermes Agent 的学习闭环设计，但模型来自你本机已经配置好的服务。</p>
+      </div>
+      <div class="grid cards-3">
+        <article class="card">
+          <div class="icon">⌘</div>
+          <h3>本地 CLI 桥接</h3>
+          <p>启动你已登录的 codebuddy、qoderclicn、kimi、小艺进程，复用现有订阅，不读取也不保存密钥。</p>
+        </article>
+        <article class="card">
+          <div class="icon">◎</div>
+          <h3>统一模型路由</h3>
+          <p>同一套对话界面、同一份历史记录，随时切换模型；也可以把一个问题并行发给多家再汇总。</p>
+        </article>
+        <article class="card">
+          <div class="icon">↻</div>
+          <h3>会成长的记忆</h3>
+          <p>跨会话记住你的偏好，沉淀技能，自动从复杂任务里生成可复用工作流。</p>
+        </article>
+        <article class="card">
+          <div class="icon">▤</div>
+          <h3>技能系统</h3>
+          <p>兼容 SKILL.md 开放格式，技能在使用中被迭代，越用越顺手。</p>
+        </article>
+        <article class="card">
+          <div class="icon">◫</div>
+          <h3>三端一致</h3>
+          <p>Windows、macOS、Android 共用一套核心与界面，数据留在你的设备上。</p>
+        </article>
+        <article class="card">
+          <div class="icon">◇</div>
+          <h3>零账号零上传</h3>
+          <p>没有登录系统，没有中转服务器。对话、技能、记忆都在本地。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="models">
+      <div class="section-head">
+        <span class="eyebrow">已接通的模型</span>
+        <h2>你登录过，它就能用</h2>
+        <p>安装后自动探测本机已配置的 CLI，按可用状态点亮。</p>
+      </div>
+      <div class="grid cards-4" id="model-grid"></div>
+    </section>
+
+    <section class="section loop" id="loop">
+      <div class="section-head">
+        <span class="eyebrow">Learning Loop</span>
+        <h2>不是一次性工具，是长期搭档</h2>
+      </div>
+      <div class="loop-flow">
+        <div class="loop-step"><b>01</b><span>感知任务</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>02</b><span>编排模型</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>03</b><span>沉淀记忆</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>04</b><span>生成技能</span></div>
+        <div class="loop-arrow">↻</div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="section-head">
+        <span class="eyebrow">Downloads</span>
+        <h2>选一个平台开始</h2>
+        <p>安装包由 GitHub Actions 构建，未签名；首次运行按系统提示放行即可。</p>
+      </div>
+      <div class="grid cards-3" id="download-grid">
+        <a class="card download" href="https://github.com/justningjx/nomad-agent/releases/latest/download/Nomad-Agent-Windows-x64.exe">
+          <div class="os">Windows</div><h3>.exe 安装包</h3><p>Windows 10 / 11 · x64</p><span class="dl">下载 →</span>
+        </a>
+        <a class="card download" href="https://github.com/justningjx/nomad-agent/releases/latest/download/Nomad-Agent-macOS-arm64.dmg">
+          <div class="os">macOS</div><h3>.dmg 镜像</h3><p>Apple Silicon · arm64</p><span class="dl">下载 →</span>
+        </a>
+        <a class="card download" href="https://github.com/justningjx/nomad-agent/releases/latest/download/Nomad-Agent-Android.apk">
+          <div class="os">Android</div><h3>.apk 安装包</h3><p>Android 10+ · 允许未知来源</p><span class="dl">下载 →</span>
+        </a>
+      </div>
+      <p class="note">macOS 同时提供 x64 版本；所有构建均来自公开 CI，可自行核验源码。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand"><span class="brand-mark">N</span><span class="brand-name">Nomad <b>Agent</b></span></div>
+    <p>本地优先的智能体 · MIT 协议 · 由 justningjx 构建</p>
+    <div class="footer-links"><a href="https://github.com/justningjx">GitHub</a><a href="#top">回到顶部</a></div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
