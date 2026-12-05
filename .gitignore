@@ -2,6 +2,7 @@ node_modules/
 dist/
 release/
 apps/mobile/android/
+website/downloads/
 _base/
 *.zip
 .DS_Store
