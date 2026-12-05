@@ -65,5 +65,5 @@ export async function runSwarm(providerList, prompt, options) {
 }
 
 export function defaultConfigPath() {
-  return path.join(os.homedir(), '.nomad-agent', 'config.json');
+  return path.join(os.homedir(), '.astra-agent', 'config.json');
 }
