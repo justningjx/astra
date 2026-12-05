@@ -7,7 +7,7 @@ function createWindow() {
     height: 780,
     minWidth: 860,
     minHeight: 600,
-    title: 'Nomad Agent',
+    title: 'Astra 星舟',
     backgroundColor: '#070910',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
