@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OWNER = "justningjx"
 REPO = "astra"
 TAG = os.environ.get("RELEASE_TAG", "v0.1.0")
-SKIP_DIRS = {".git", "node_modules", "dist", "release", "_base", "apps/mobile/android", "website/downloads", "__pycache__"}
+SKIP_DIRS = {".git", "node_modules", "dist", "release", "_base", "apps/mobile/android", "downloads", "__pycache__"}
 SKIP_SUFFIX = (".zip", ".pyc")
 
 CTX = ssl._create_unverified_context()
