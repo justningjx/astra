@@ -1,0 +1,8 @@
+node_modules/
+dist/
+release/
+apps/mobile/android/
+_base/
+*.zip
+.DS_Store
+npm-debug.log*
