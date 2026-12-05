@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const DIR = path.join(os.homedir(), '.nomad-agent', 'skills');
+const DIR = path.join(os.homedir(), '.astra-agent', 'skills');
 
 function ensure() {
   fs.mkdirSync(DIR, { recursive: true });
