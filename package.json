@@ -1,9 +1,9 @@
 {
-  "name": "nomad-agent",
-  "version": "0.2.0",
+  "name": "astra-agent",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "本地优先的智能体：调用你电脑上已登录的 WorkBuddy、千问办公、Kimi、小艺",
+  "description": "星舟 Astra：本地优先的智能体：调用你电脑上已登录的 WorkBuddy、千问办公、Kimi、小艺",
   "scripts": {
     "agent": "node agent/src/index.js",
     "test": "node --test agent/test/*.test.js",
