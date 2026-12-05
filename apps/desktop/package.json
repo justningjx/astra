@@ -1,6 +1,6 @@
 {
-  "name": "nomad-agent-desktop",
-  "version": "0.2.0",
+  "name": "astra-agent-desktop",
+  "version": "0.3.0",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -12,8 +12,8 @@
     "electron-builder": "^24.13.3"
   },
   "build": {
-    "appId": "cc.nomad.agent",
-    "productName": "Nomad Agent",
+    "appId": "cc.astra.agent",
+    "productName": "Astra 星舟",
     "directories": {
       "output": "../../release"
     },
@@ -29,12 +29,12 @@
       "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }]
     },
     "nsis": {
-      "artifactName": "Nomad-Agent-Windows-x64.${ext}",
+      "artifactName": "Astra-Agent-Windows-x64.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
     "dmg": {
-      "artifactName": "Nomad-Agent-macOS-${arch}.${ext}"
+      "artifactName": "Astra-Agent-macOS-${arch}.${ext}"
     },
     "linux": {
       "target": ["AppImage"]
