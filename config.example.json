@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "workbuddy",
+  "providers": {
+    "workbuddy": { "cmd": "codebuddy", "promptArgs": ["-p"] },
+    "qwen-office": { "cmd": "qoderclicn", "promptArgs": ["-p"] },
+    "kimi": { "cmd": "kimi", "promptArgs": ["-p"] },
+    "xiaoyi": { "cmd": "xiaoyi", "promptArgs": ["-p"] }
+  },
+  "memory": {
+    "path": "~/.nomad-agent/memory.json"
+  },
+  "timeoutMs": 120000
+}
