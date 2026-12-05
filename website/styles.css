@@ -43,6 +43,8 @@ a{color:inherit;text-decoration:none}
 .nav-links a:hover{color:var(--text)}
 .nav-cta{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--text)!important}
 .nav-cta:hover{border-color:rgba(139,92,246,.6);background:rgba(139,92,246,.1)}
+.lang-btn{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:12px;cursor:pointer;transition:.2s;white-space:nowrap}
+.lang-btn:hover{color:var(--text);border-color:rgba(139,92,246,.6)}
 
 main{position:relative;z-index:1}
 .hero{max-width:var(--max);margin:0 auto;padding:80px 24px 96px;text-align:center}
