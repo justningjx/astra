@@ -1,0 +1,43 @@
+{
+  "name": "nomad-agent-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder",
+    "dist": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "cc.nomad.agent",
+    "productName": "Nomad Agent",
+    "directories": {
+      "output": "../../release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "../../dist/**/*"
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }]
+    },
+    "nsis": {
+      "artifactName": "Nomad-Agent-Windows-x64.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "dmg": {
+      "artifactName": "Nomad-Agent-macOS-${arch}.${ext}"
+    },
+    "linux": {
+      "target": ["AppImage"]
+    }
+  }
+}
