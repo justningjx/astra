@@ -29,7 +29,7 @@ const i18n = {
     dl_macx64_title: '.dmg 镜像', dl_macx64_desc: 'Intel · x64',
     dl_and_title: '.apk 安装包', dl_and_desc: 'Android 10+ · 允许未知来源',
     dl_btn: '下载 →',
-    download_note: '所有构建均来自公开 CI，安装包已镜像到本站，便于直接下载。',
+    download_note: 'Windows 与 Android 安装包已镜像到本站；macOS 安装包较大，托管在 GitHub Releases。',
     footer_desc: '本地优先的智能体 · MIT 协议 · 由 justningjx 构建', footer_github: 'GitHub', footer_top: '回到顶部',
   },
   en: {
@@ -62,7 +62,7 @@ const i18n = {
     dl_macx64_title: '.dmg image', dl_macx64_desc: 'Intel · x64',
     dl_and_title: '.apk installer', dl_and_desc: 'Android 10+ · allow unknown sources',
     dl_btn: 'Download →',
-    download_note: 'All builds come from public CI and are mirrored on this site for direct download.',
+    download_note: 'Windows and Android installers are mirrored here; the larger macOS installers are hosted on GitHub Releases.',
     footer_desc: 'Local-first agent · MIT license · built by justningjx', footer_github: 'GitHub', footer_top: 'Back to top',
   },
 };
