@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import readline from 'node:readline';
-import { NomadAgent } from './agent.js';
+import { AstraAgent } from './agent.js';
 import { providers } from './providers.js';
 import { listSkills } from './skills.js';
 import { search } from './memory.js';
 
-const agent = new NomadAgent();
+const agent = new AstraAgent();
 
 function banner() {
-  console.log('\n  Nomad Agent  ·  游牧智能体');
+  console.log('\n  Astra 星舟  ·  Astra Agent');
   console.log('  输入 /help 查看命令，/exit 退出\n');
   console.log('  当前模型：' + agent.current().name);
   console.log('  已探测：' + agent.status().filter((p) => p.available).map((p) => p.name).join('、') || '无');
@@ -66,7 +66,7 @@ if (argv.length) {
   await handle(argv.join(' '));
 } else {
   banner();
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: 'nomad> ' });
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: 'astra> ' });
   rl.on('line', async (line) => {
     const out = await handle(line);
     if (out === 'exit') rl.close();
