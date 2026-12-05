@@ -1,0 +1,18 @@
+{
+  "name": "nomad-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本地优先的智能体：调用你电脑上已登录的 WorkBuddy、千问办公、Kimi、小艺",
+  "scripts": {
+    "agent": "node agent/src/index.js",
+    "test": "node --test agent/test/*.test.js",
+    "build:web": "node scripts/build-web.mjs",
+    "build:desktop": "npm --prefix apps/desktop run build",
+    "build:android": "npm run build:web && npx cap sync android && cd apps/mobile/android && ./gradlew assembleDebug",
+    "release": "node scripts/release.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
