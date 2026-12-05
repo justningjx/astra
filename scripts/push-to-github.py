@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "justningjx"
-REPO = "nomad-agent"
+REPO = "astra"
 TAG = os.environ.get("RELEASE_TAG", "v0.1.0")
 SKIP_DIRS = {".git", "node_modules", "dist", "release", "_base", "apps/mobile/android", "website/downloads", "__pycache__"}
 SKIP_SUFFIX = (".zip", ".pyc")
@@ -35,7 +35,7 @@ def api(path, method="GET", payload=None, retry=2, allow_404=False):
     req = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": "token " + TOKEN,
         "Accept": "application/vnd.github+json",
-        "User-Agent": "nomad-agent-push",
+        "User-Agent": "astra-push",
         "X-GitHub-Api-Version": "2022-11-28",
     })
     for attempt in range(retry + 1):
@@ -94,7 +94,7 @@ def main():
     for rel, path in files:
         content = base64.b64encode(path.read_bytes()).decode()
         payload = {
-            "message": "chore: initial Nomad Agent source",
+            "message": "chore: initial Astra source",
             "content": content,
             "branch": branch,
         }
