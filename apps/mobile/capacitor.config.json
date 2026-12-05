@@ -1,6 +1,6 @@
 {
-  "appId": "cc.nomad.agent",
-  "appName": "Nomad Agent",
+  "appId": "cc.astra.agent",
+  "appName": "Astra 星舟",
   "webDir": "../../dist",
   "android": {
     "allowMixedContent": true
