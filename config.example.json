@@ -7,7 +7,7 @@
     "xiaoyi": { "cmd": "xiaoyi", "promptArgs": ["-p"] }
   },
   "memory": {
-    "path": "~/.nomad-agent/memory.json"
+    "path": "~/.astra-agent/memory.json"
   },
   "timeoutMs": 120000
 }
