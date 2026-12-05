@@ -1,6 +1,6 @@
 {
-  "name": "nomad-agent-mobile",
-  "version": "0.2.0",
+  "name": "astra-agent-mobile",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "add:android": "cap add android",
