@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "justningjx"
 REPO = "astra"
-TAG = os.environ.get("RELEASE_TAG", "v0.4.0")
+TAG = os.environ.get("RELEASE_TAG", "v0.5.0")
 SKIP_DIRS = {".git", "node_modules", "dist", "release", "_base", "apps/mobile/android", "downloads", "__pycache__"}
 SKIP_SUFFIX = (".zip", ".pyc")
 
