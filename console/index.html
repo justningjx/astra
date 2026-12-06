@@ -65,13 +65,9 @@
     <section id="view-settings" class="view">
       <div class="panel-head"><h2 data-i18n="settings_title">设置</h2></div>
       <div class="settings-card">
-        <label data-i18n="gateway_label">桌面网关地址（安卓端使用）</label>
-        <div class="search-row">
-          <input id="gateway-input" placeholder="http://192.168.1.10:8787" />
-          <button id="gateway-save" data-i18n="save">保存</button>
-          <button id="gateway-test" class="ghost-btn" data-i18n="test">测试</button>
-        </div>
-        <p class="tip" data-i18n="gateway_tip">在同一 Wi-Fi 下打开桌面版，它会自动开启网关；把桌面版显示的地址填到这里。</p>
+        <label data-i18n="runtime_label">运行模式</label>
+        <p class="tip" id="runtime-text">—</p>
+        <button id="reload-model" class="ghost-btn" data-i18n="reload_model">重新加载模型</button>
       </div>
       <div class="settings-card">
         <label data-i18n="about_label">关于</label>
@@ -80,6 +76,7 @@
     </section>
   </main>
 </div>
+<script src="vendor/ondevice.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
