@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm install --onnxruntime-node-install-cuda=skip
       - run: npm run build:web
       - name: Bundle offline on-device model
         run: |
