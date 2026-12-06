@@ -16,7 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm install
       - run: npm run build:web
+      - name: Bundle offline on-device model
+        run: |
+          mkdir -p dist/app/models/smol/onnx
+          BASE="https://hf-mirror.com/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/main"
+          for f in config.json generation_config.json tokenizer.json tokenizer_config.json special_tokens_map.json vocab.json merges.txt; do
+            curl -L --retry 3 --max-time 300 -sS -o "dist/app/models/smol/$f" "$BASE/$f"
+          done
+          curl -L --retry 3 --max-time 900 -sS -o "dist/app/models/smol/onnx/model_quantized.onnx" "$BASE/onnx/model_quantized.onnx"
+          test -s dist/app/models/smol/onnx/model_quantized.onnx
       - uses: actions/upload-artifact@v4
         with:
           name: web
