@@ -29,7 +29,7 @@ const i18n = {
     dl_macx64_title: '.dmg 镜像', dl_macx64_desc: 'Intel · x64',
     dl_and_title: '.apk 安装包', dl_and_desc: 'Android 10+ · 允许未知来源',
     dl_btn: '下载 →',
-    download_note: '安装后打开即为完整控制台：Windows/macOS 直接调用本机已登录的模型；安卓版内置离线小模型，完全不联网。Windows 包已镜像到本站，其余平台在 GitHub Releases。',
+    download_note: '安装后打开即为完整控制台：Windows/macOS 直接调用本机已登录的模型；安卓版内置离线小模型，完全不联网、不连桌面。四个平台的安装包均在 GitHub Releases。',
     footer_desc: '本地优先的智能体 · MIT 协议 · 由 justningjx 构建', footer_github: 'GitHub', footer_top: '回到顶部',
   },
   en: {
@@ -62,7 +62,7 @@ const i18n = {
     dl_macx64_title: '.dmg image', dl_macx64_desc: 'Intel · x64',
     dl_and_title: '.apk installer', dl_and_desc: 'Android 10+ · allow unknown sources',
     dl_btn: 'Download →',
-    download_note: 'Installers open the full Astra console. Desktop uses your signed-in local models; Android bundles an offline model and needs no network. Windows is mirrored here; other platforms are hosted on GitHub Releases.',
+    download_note: 'Installers open the full Astra console. Desktop uses your signed-in local models; Android bundles an offline model and needs no network or desktop connection. All installers are hosted on GitHub Releases.',
     footer_desc: 'Local-first agent · MIT license · built by justningjx', footer_github: 'GitHub', footer_top: 'Back to top',
   },
 };
