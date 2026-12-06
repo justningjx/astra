@@ -1,13 +1,10 @@
 const { app, BrowserWindow, shell, ipcMain } = require('electron');
-const http = require('http');
-const os = require('os');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 let agentCore = null;
 let agentInstance = null;
-let gatewayAddress = '';
 
 async function core() {
   if (agentCore) return agentCore;
@@ -33,7 +30,7 @@ async function handleRpc(method, params = {}) {
   const agent = await getAgent();
   switch (method) {
     case 'info':
-      return { platform: process.platform, version: VERSION, gateway: true, address: gatewayAddress };
+      return { platform: process.platform, version: VERSION, local: true };
     case 'status':
       return agent.status();
     case 'use': {
@@ -61,53 +58,6 @@ async function handleRpc(method, params = {}) {
 
 ipcMain.handle('astra:rpc', (_event, method, params) => handleRpc(method, params));
 
-function lanAddress() {
-  for (const list of Object.values(os.networkInterfaces())) {
-    for (const item of list || []) {
-      if (item.family === 'IPv4' && !item.internal) return item.address;
-    }
-  }
-  return '127.0.0.1';
-}
-
-function startGateway() {
-  if (process.env.ASTRA_GATEWAY === '0') return;
-  const server = http.createServer((req, res) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    if (req.method === 'OPTIONS') {
-      res.writeHead(204);
-      return res.end();
-    }
-    let pathname = '';
-    try { pathname = new URL(req.url, 'http://localhost').pathname; } catch { /* ignore */ }
-    if (!pathname.startsWith('/api/')) {
-      res.writeHead(404);
-      return res.end('not found');
-    }
-    let body = '';
-    req.on('data', (chunk) => { body += chunk; });
-    req.on('end', async () => {
-      try {
-        const method = pathname.slice(5);
-        const params = body ? JSON.parse(body) : {};
-        const result = await handleRpc(method, params);
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify(result));
-      } catch (e) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ error: String((e && e.message) || e) }));
-      }
-    });
-  });
-  server.on('error', (e) => console.error('Astra gateway error:', e.message));
-  server.listen(8787, '0.0.0.0', () => {
-    gatewayAddress = `http://${lanAddress()}:8787`;
-    console.log('Astra gateway listening on', gatewayAddress);
-  });
-}
-
 function createWindow() {
   const win = new BrowserWindow({
     width: 1180,
@@ -131,7 +81,6 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
-  startGateway();
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
