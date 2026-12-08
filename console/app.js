@@ -16,7 +16,7 @@ const i18n = {
     runtime_desktop: '桌面版：直接调用你电脑上已登录的 WorkBuddy / 千问 / Kimi / 小艺。数据全部留在本机。',
     runtime_device: '安卓端：内置离线小模型，所有推理都在设备上完成，不联网、不连桌面。',
     model_loading: '端侧模型加载中……', model_ready: '端侧模型已就绪（离线）', model_error: '端侧模型加载失败：',
-    reload_hint: '正在重新加载端侧模型……', about_text: 'Astra 星舟 · 控制台 v0.5.0 · MIT',
+    reload_hint: '正在重新加载端侧模型……', about_text: 'Astra 星舟 · 控制台 v0.5.1 · MIT',
     thinking: '正在思考……',
   },
   en: {
@@ -36,7 +36,7 @@ const i18n = {
     runtime_desktop: 'Desktop: calls the CLIs already signed in on your computer. All data stays local.',
     runtime_device: 'Android: an offline model is bundled in the app. Inference runs entirely on your device — no network, no desktop.',
     model_loading: 'Loading on-device model……', model_ready: 'On-device model ready (offline)', model_error: 'Model load failed: ',
-    reload_hint: 'Reloading on-device model……', about_text: 'Astra · Console v0.5.0 · MIT',
+    reload_hint: 'Reloading on-device model……', about_text: 'Astra · Console v0.5.1 · MIT',
     thinking: 'Thinking……',
   },
 };
@@ -99,7 +99,7 @@ async function rpc(method, params = {}) {
   if (isDesktop()) return window.astra.rpc(method, params);
   switch (method) {
     case 'info':
-      return { platform: 'android', version: '0.5.0', local: true };
+      return { platform: 'android', version: '0.5.1', local: true };
     case 'status':
       return [{ id: 'local', name: '端侧模型 · SmolLM2', cmd: 'offline', available: true }];
     case 'use':
