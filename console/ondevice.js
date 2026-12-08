@@ -4,6 +4,9 @@ import { pipeline, env } from '@huggingface/transformers';
 env.allowRemoteModels = false;
 env.allowLocalModels = true;
 env.useBrowserCache = false;
+// Capacitor 把 dist/app 映射到 WebView 根路径，模型实际位于 /models/smol/。
+// 显式设为 '/' 避免默认 '/models/' 与模型 ID 的 'models/' 前缀重复拼接。
+env.localModelPath = '/';
 if (env.backends && env.backends.onnx && env.backends.onnx.wasm) {
   env.backends.onnx.wasm.wasmPaths = '/ort/';
   env.backends.onnx.wasm.proxy = false;
