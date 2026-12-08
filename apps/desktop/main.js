@@ -2,7 +2,7 @@ const { app, BrowserWindow, shell, ipcMain } = require('electron');
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 let agentCore = null;
 let agentInstance = null;
 
